@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Class Register (Offline)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">CR</div>
+      <div>
+        <div class="title">Class Register</div>
+        <div class="subtitle">Offline-first • Local Save • Backup/Restore</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="navbtn" data-tab="tab-add">Add Record</button>
+      <button class="navbtn" data-tab="tab-records">Records</button>
+      <button class="navbtn" data-tab="tab-images">Images</button>
+      <button class="navbtn" data-tab="tab-backup">Backup</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div class="heroLeft">
+        <h1>Save your class data <span class="grad">offline</span>.</h1>
+        <p>
+          Class name, section, boys & girls total — save once and keep forever on your device.
+          You can also export/import backup.
+        </p>
+        <div class="heroStats">
+          <div class="stat">
+            <div class="statNum" id="statCount">0</div>
+            <div class="statLabel">Total Records</div>
+          </div>
+          <div class="stat">
+            <div class="statNum" id="statLast">—</div>
+            <div class="statLabel">Last Updated</div>
+          </div>
+        </div>
+      </div>
+      <div class="heroRight">
+        <img class="heroImg" id="heroImg1" alt="Classroom" />
+        <img class="heroImg" id="heroImg2" alt="School Building" />
+      </div>
+    </section>
+
+    <section class="tabs">
+      <div class="tab card" id="tab-add">
+        <h2>Add / Edit Class Record</h2>
+        <form id="recordForm" class="form">
+          <input type="hidden" id="recordId" />
+
+          <div class="grid2">
+            <label>
+              Class Name
+              <input id="className" placeholder="e.g. One, Two, N" required />
+            </label>
+
+            <label>
+              Section
+              <input id="sectionName" placeholder="e.g. A, B" required />
+            </label>
+          </div>
+
+          <div class="grid3">
+            <label>
+              Total Boys
+              <input id="boys" type="number" min="0" value="0" required />
+            </label>
+
+            <label>
+              Total Girls
+              <input id="girls" type="number" min="0" value="0" required />
+            </label>
+
+            <label>
+              Total (Auto)
+              <input id="total" type="number" value="0" readonly />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit" id="saveBtn">Save</button>
+            <button class="btn" type="button" id="resetBtn">Reset</button>
+          </div>
+          <div class="hint" id="formHint">Tip: Data is saved offline in your browser.</div>
+        </form>
+      </div>
+
+      <div class="tab card hidden" id="tab-records">
+        <div class="row">
+          <h2>Records</h2>
+          <div class="rowRight">
+            <input id="search" class="search" placeholder="Search class/section..." />
+            <button class="btn" id="clearAllBtn">Clear All</button>
+          </div>
+        </div>
+
+        <div class="tableWrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Class</th>
+                <th>Section</th>
+                <th>Boys</th>
+                <th>Girls</th>
+                <th>Total</th>
+                <th>Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+        <div class="hint">Edit/Delete works offline. Backup anytime from Backup tab.</div>
+      </div>
+
+      <div class="tab card hidden" id="tab-images">
+        <h2>Offline Images (Download Buttons)</h2>
+        <p class="muted">
+          Ab ye images internet ke baghair chalengi kyun ke ye <b>assets/</b> folder me local hain.
+          Neeche “Download” buttons se tum apne computer me save bhi kar sakte ho.
+        </p>
+
+        <div class="imgGrid">
+          <div class="imgCard">
+            <img id="img1" alt="Classroom" />
+            <div class="imgMeta">
+              <div class="imgTitle">Classroom</div>
+              <a class="btn primary" id="dl1" download>Download</a>
+            </div>
+          </div>
+
+          <div class="imgCard">
+            <img id="img2" alt="Notebook" />
+            <div class="imgMeta">
+              <div class="imgTitle">Notebook</div>
+              <a class="btn primary" id="dl2" download>Download</a>
+            </div>
+          </div>
+
+          <div class="imgCard">
+            <img id="img3" alt="Students" />
+            <div class="imgMeta">
+              <div class="imgTitle">Students</div>
+              <a class="btn primary" id="dl3" download>Download</a>
+            </div>
+          </div>
+
+          <div class="imgCard">
+            <img id="img4" alt="School Building" />
+            <div class="imgMeta">
+              <div class="imgTitle">School Building</div>
+              <a class="btn primary" id="dl4" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab card hidden" id="tab-backup">
+        <h2>Backup / Restore</h2>
+        <div class="backupGrid">
+          <div class="backupBox">
+            <h3>Export Backup (JSON)</h3>
+            <p class="muted">Saara data aik file me download ho jayega.</p>
+            <button class="btn primary" id="exportBtn">Export JSON</button>
+          </div>
+
+          <div class="backupBox">
+            <h3>Import Backup (JSON)</h3>
+            <p class="muted">Pehle export ki hui file upload karke restore karo.</p>
+            <input type="file" id="importFile" accept="application/json" />
+            <button class="btn" id="importBtn">Import</button>
+          </div>
+        </div>
+
+        <div class="hint">
+          Note: Ye version offline localStorage use karta hai. Google login + cloud sync chahiye ho to main Firebase web version bhi add kar dunga.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Class Register</span>
+    <span class="muted">Offline-first web app</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
